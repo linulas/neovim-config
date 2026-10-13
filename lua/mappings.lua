@@ -161,6 +161,17 @@ if vim.env.CONFIGURATION_TYPE ~= "minimal" then
   -- nvimtree
   map("n", "<C-n>", "<cmd>NvimTreeToggle<CR>", { desc = "nvimtree toggle window" })
 
+  -- lualine
+  local lualine_hidden = false
+  map("n", "<leader>ll", function()
+    lualine_hidden = not lualine_hidden
+    require("lualine").hide { place = { "statusline" }, unhide = not lualine_hidden }
+    -- hide() falls back to the default statusline, so drop it entirely; unhide restores laststatus
+    if lualine_hidden then
+      vim.o.laststatus = 0
+    end
+  end, { desc = "Toggle lualine" })
+
   -- AI
   map("n", "<leader>p", "<cmd>CodeCompanionChat<CR>", { desc = "Open AI chat (Gemini)" })
   map("n", "t", "<cmd>CodeCompanionChat Toggle<CR>", { desc = "Toggle AI chat (Gemini)" })
