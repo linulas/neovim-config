@@ -147,8 +147,14 @@ local function configure()
       stopAtEntry = false,
       cwd = resolve_project_cwd,
       env = function()
-        local config = load_project_config()
-        return config and config.env or {}
+        local config = load_project_config() or {}
+        local env = config.env or {}
+        -- netcoredbg doesn't read launchSettings.json, so pass the urls the same
+        -- way `dotnet run` does. An explicit ASPNETCORE_URLS in env takes precedence.
+        if config.applicationUrl then
+          env.ASPNETCORE_URLS = env.ASPNETCORE_URLS or config.applicationUrl
+        end
+        return env
       end,
       console = "integratedTerminal",
     },
