@@ -1,6 +1,4 @@
 local M = {}
--- print hello to console
-
 M.init = function()
   local cmp = require "cmp"
 
@@ -32,7 +30,6 @@ M.init = function()
       { name = "buffer" },
       { name = "nvim_lua" },
       { name = "path" },
-      { name = "codeium" },
     },
 
     experimental = {

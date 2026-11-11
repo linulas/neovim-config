@@ -258,22 +258,19 @@ return {
 
   -- AI {{{
   {
-    "olimorris/codecompanion.nvim",
-    opts = {},
+    "zbirenbaum/copilot.lua",
     cond = vim.env.CONFIGURATION_TYPE ~= "minimal",
-    cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions" },
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-      "nvim-treesitter/nvim-treesitter",
+    cmd = "Copilot",
+    event = "InsertEnter",
+    opts = {
+      suggestion = {
+        auto_trigger = true,
+        keymap = {
+          accept = "<Tab>",
+        },
+      },
+      panel = { enabled = false },
     },
-    config = function()
-      require("configs.codecompanion").init()
-    end,
-  },
-  {
-    "Exafunction/codeium.vim",
-    cond = vim.env.CONFIGURATION_TYPE ~= "minimal",
-    lazy = false,
   },
   {
     "coder/claudecode.nvim",
