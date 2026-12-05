@@ -273,6 +273,19 @@ return {
     },
   },
   {
+    "olimorris/codecompanion.nvim",
+    opts = {},
+    cond = vim.env.CONFIGURATION_TYPE ~= "minimal",
+    cmd = { "CodeCompanion", "CodeCompanionChat", "CodeCompanionActions" },
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
+    config = function()
+      require("configs.codecompanion").init()
+    end,
+  },
+  {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
     config = true,
