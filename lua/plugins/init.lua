@@ -258,19 +258,10 @@ return {
 
   -- AI {{{
   {
-    "zbirenbaum/copilot.lua",
+    "ramanshrivastava/claude-complete.nvim",
     cond = vim.env.CONFIGURATION_TYPE ~= "minimal",
-    cmd = "Copilot",
     event = "InsertEnter",
-    opts = {
-      suggestion = {
-        auto_trigger = true,
-        keymap = {
-          accept = "<Tab>",
-        },
-      },
-      panel = { enabled = false },
-    },
+    opts = {},
   },
   {
     "olimorris/codecompanion.nvim",
