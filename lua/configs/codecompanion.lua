@@ -6,7 +6,7 @@ local options = {
       adapter = "claude_code",
     },
     inline = {
-      adapter = "openai",
+      adapter = "claude_code",
     },
     cmd = {
       adapter = "claude_code",
